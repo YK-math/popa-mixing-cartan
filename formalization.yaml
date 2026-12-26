@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A mixing action of a non-amenable group with non-conjugate Cartan subalgebras"
+  description: >-
+    The non-amenable group F_2 x (direct sum over n of (Z/2)^(n+1)) has an essentially free mixing probability
+    measure preserving action on a standard space such that the crossed product is a II_1 factor with Cartan
+    subalgebras C(I), one for each set I of natural numbers, where C(I) and C(J) are unitarily conjugate if and
+    only if I and J differ in finitely many elements. This answers a question of Popa.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.OA, math.DS, math.PR]
+  msc2020: [46L36, 37A20, 46L10, 37A25]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished note)"
+    type: other
+    relationship: adapts
+    note: >-
+      The construction (a random pairing of elementary abelian 2-groups, carried along the tree of the free group)
+      and the conjugation argument follow the note. The statement that the orbit equivalence relation of the action
+      is stable is not formalized.
+
+status:
+  scope: >-
+    One explicit group and one constructed action. The subalgebras C(I) are classified up to unitary conjugacy
+    inside this family; other Cartan subalgebras of the factor are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Details of the argument supplied and reorganized for formalization; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Von Neumann algebras are Mathlib's concrete ones. The crossed product is the bicommutant of the multiplication
+    operators and the translations on L^2(X x Group) with counting measure on the group. A II_1 factor is an
+    infinite-dimensional factor with a faithful tracial vector state. A Cartan subalgebra is a maximal abelian
+    subalgebra whose normalizer generates the factor; the normal conditional expectation, which always exists in a
+    finite factor, is not part of the definition. Approximately inner means a pointwise strong limit of inner
+    automorphisms given by a sequence of unitaries. Amenability is the existence of a finitely additive left
+    invariant probability measure on all subsets. The index set is the set of natural numbers starting at 0.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorem. No human expert has reviewed the
+    work, and it has not been peer reviewed.
+
+alignment:
+  namespace: PopaMixing
+  statements:
+    - source: "The multiplication operators and the translations that generate the crossed product exist"
+      lean: PopaMixing.exists_generators
+      module: Solution
+      status: proved
+    - source: "The group F_2 x (direct sum of (Z/2)^(n+1)) is not amenable"
+      lean: PopaMixing.not_amenable
+      module: Solution
+      status: proved
+    - source: "Main theorem: a free mixing action with Cartan subalgebras C(I), conjugate if and only if I and J differ in finitely many elements"
+      lean: PopaMixing.mixing_action_cartan
+      module: Solution
+      status: proved
+    - source: "Continuum many pairwise non-conjugate Cartan subalgebras"
+      lean: PopaMixing.continuum_many_cartan
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

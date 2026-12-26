@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PopaMixing.exists_generators",
+    "PopaMixing.not_amenable",
+    "PopaMixing.mixing_action_cartan",
+    "PopaMixing.continuum_many_cartan"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
